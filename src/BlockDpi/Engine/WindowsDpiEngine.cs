@@ -357,14 +357,16 @@ public sealed class WindowsDpiEngine : IDpiEngine
             return;
         }
 
-        if (_list != null)
+        if (hasSni)
         {
-            if (hasSni)
-            {
-                string host = System.Text.Encoding.ASCII.GetString(payload.Slice(sniOff, sniLen));
-                if (!_list.Matches(host)) { Send(pkt, len, ref addr); return; }
-            }
-            else if (!truncated && !isSecondSegment) { Send(pkt, len, ref addr); return; }
+            string host = System.Text.Encoding.ASCII.GetString(payload.Slice(sniOff, sniLen));
+            if (DomainList.GameBypass.Matches(host)) { Send(pkt, len, ref addr); return; }
+            if (_list != null && !_list.Matches(host)) { Send(pkt, len, ref addr); return; }
+        }
+        else if (_list != null && !truncated && !isSecondSegment)
+        {
+            Send(pkt, len, ref addr);
+            return;
         }
 
         if (_s.FakePacket)
@@ -392,11 +394,16 @@ public sealed class WindowsDpiEngine : IDpiEngine
         if (!Protocol.LooksLikeHttpRequest(payload)) { Send(pkt, len, ref addr); return; }
 
         bool hasHost = Protocol.TryFindHttpHost(payload, out int nameOff, out int valOff, out int valLen);
-        if (_list != null)
+        if (hasHost)
         {
-            if (!hasHost) { Send(pkt, len, ref addr); return; }
             string host = System.Text.Encoding.ASCII.GetString(payload.Slice(valOff, valLen));
-            if (!_list.Matches(host)) { Send(pkt, len, ref addr); return; }
+            if (DomainList.GameBypass.Matches(host)) { Send(pkt, len, ref addr); return; }
+            if (_list != null && !_list.Matches(host)) { Send(pkt, len, ref addr); return; }
+        }
+        else if (_list != null)
+        {
+            Send(pkt, len, ref addr);
+            return;
         }
 
         if (_s.FakePacket && hasHost)

@@ -477,7 +477,7 @@ public sealed class ProxyDpiEngine : IDpiEngine
 
     private async Task SendTlsAsync(NetworkStream rs, byte[] data, string host, CancellationToken ct)
     {
-        bool apply = _s.HttpsFragment && Protocol.IsClientHello(data) && (_list == null || _list.Matches(host));
+        bool apply = _s.HttpsFragment && Protocol.IsClientHello(data) && !DomainList.GameBypass.Matches(host) && (_list == null || _list.Matches(host));
         if (!apply) { await rs.WriteAsync(data, ct); return; }
 
         int recLen = (data[3] << 8) | data[4];
@@ -534,7 +534,7 @@ public sealed class ProxyDpiEngine : IDpiEngine
 
     private async Task SendHttpAsync(NetworkStream rs, byte[] head, string host, CancellationToken ct)
     {
-        bool apply = _list == null || _list.Matches(host);
+        bool apply = !DomainList.GameBypass.Matches(host) && (_list == null || _list.Matches(host));
         if (apply && _s.HttpHostTrick && Protocol.TryFindHttpHost(head, out int nameOff, out _, out _))
         {
             head[nameOff] = (byte)'h'; head[nameOff + 1] = (byte)'o'; head[nameOff + 2] = (byte)'S'; head[nameOff + 3] = (byte)'t';

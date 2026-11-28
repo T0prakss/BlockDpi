@@ -132,6 +132,16 @@ public static class Protocol
 
 public sealed class DomainList
 {
+    public static readonly DomainList GameBypass = new(
+    [
+        "riotgames.com", "riotcdn.net", "playvalorant.com", "valorant.com",
+        "pvp.net", "leagueoflegends.com", "rgpub.io", "rdatasrv.net",
+        "riot.com", "lolesports.com",
+        "steampowered.com", "steamcommunity.com", "steamstatic.com", "steamcontent.com", "valvesoftware.com",
+        "epicgames.com", "unrealengine.com", "easyanticheat.net", "battleye.com", "faceit.com",
+        "blizzard.com", "battle.net", "ea.com", "origin.com", "ubisoft.com", "ubi.com", "rockstargames.com"
+    ]);
+
     private readonly HashSet<string> _domains;
 
     public DomainList(IEnumerable<string> domains)

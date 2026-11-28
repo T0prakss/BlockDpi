@@ -10,7 +10,7 @@ public sealed record UpdateReleaseInfo(string VersionText, string DownloadUrl, b
 
 public static class AppUpdater
 {
-    public const string CurrentVersion = "1.1.0";
+    public const string CurrentVersion = "1.1.1";
     private const string LatestReleaseApi = "https://api.github.com/repos/T0prakss/BlockDpi/releases/latest";
 
     private static readonly HttpClient Http = CreateClient();
