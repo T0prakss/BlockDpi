@@ -165,10 +165,23 @@ public sealed class WindowsDpiEngine : IDpiEngine
             WinDivertNative.WinDivertClose(h);
             _dnsMap.Clear();
             _autoTtlMap.Clear();
+            UnloadWinDivertDriver();
         }
     }
 
     public void Dispose() => Stop();
+
+    private static void UnloadWinDivertDriver()
+    {
+        try
+        {
+            using var p1 = Process.Start(new ProcessStartInfo("sc.exe", "stop WinDivert") { CreateNoWindow = true, UseShellExecute = false });
+            p1?.WaitForExit(2000);
+            using var p2 = Process.Start(new ProcessStartInfo("sc.exe", "delete WinDivert") { CreateNoWindow = true, UseShellExecute = false });
+            p2?.WaitForExit(2000);
+        }
+        catch { }
+    }
 
     private static void FlushWindowsDnsCache()
     {
