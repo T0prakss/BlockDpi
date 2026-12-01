@@ -139,7 +139,8 @@ public sealed class DomainList
         "riot.com", "lolesports.com",
         "steampowered.com", "steamcommunity.com", "steamstatic.com", "steamcontent.com", "valvesoftware.com",
         "epicgames.com", "unrealengine.com", "easyanticheat.net", "battleye.com", "faceit.com",
-        "blizzard.com", "battle.net", "ea.com", "origin.com", "ubisoft.com", "ubi.com", "rockstargames.com"
+        "blizzard.com", "battle.net", "ea.com", "origin.com", "ubisoft.com", "ubi.com", "rockstargames.com",
+        "growtopiagame.com", "growtopia1.com", "growtopia2.com", "rtsoft.com", "ubistatic-a.akamaihd.net"
     ]);
 
     private readonly HashSet<string> _domains;

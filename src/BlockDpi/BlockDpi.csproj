@@ -12,7 +12,7 @@
     <Authors>T0prakss</Authors>
     <Company>T0prakss</Company>
     <Copyright>Copyright © T0prakss</Copyright>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
